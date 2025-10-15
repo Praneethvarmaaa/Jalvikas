@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPerform Pro - Performance Management System</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100%;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .login-card {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            color: #f8fafc;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            color: #f8fafc;
+            font-size: 1rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 2rem 0;
+            z-index: 100;
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .sidebar-header {
+            padding: 0 2rem 2rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .sidebar-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sidebar-nav {
+            padding: 2rem 0;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-section-title {
+            padding: 0 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 2rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border-left-color: #3b82f6;
+        }
+
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.15);
+            color: #3b82f6;
+            border-left-color: #3b82f6;
+        }
+
+        .main-content {
+            margin-left: 0;
+            min-height: 100%;
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .main-content.sidebar-open {
+            margin-left: 280px;
+        }
+
+        .header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: #f8fafc;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .menu-toggle:hover {
+            background: rgba(148, 163, 184, 0.1);
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-badge {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #3b82f6;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .content-area {
+            padding: 2rem;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .kpi-title {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #f8fafc;
+        }
+
+        /* Cards and Containers */
+        .card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .task-item {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .task-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
+        .status-progress {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        .status-completed {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(148, 163, 184, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        /* Notepad Styles */
+        .notepad {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .notepad-textarea {
+            width: 100%;
+            min-height: 150px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            color: #f8fafc;
+            padding: 1rem;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .notepad-textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Employee Cards */
+        .employee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .employee-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .employee-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .employee-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .data-table th {
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            color: #f8fafc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+            }
+
+            .main-content.sidebar-open {
+                margin-left: 0;
+            }
+
+            .employee-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">🥲</div>
+                <h1 class="login-title">SmartPerform Pro</h1>
+                <p class="login-subtitle">Performance Management System</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Employee ID</label>
+                    <input type="text" class="form-input" id="employeeId" placeholder="Enter your employee ID" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="password" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Role</label>
+                    <select class="form-select" id="role" required>
+                        <option value="">Select Role</option>
+                        <option value="supervisor">Supervisor</option>
+                        <option value="administrative">Administrative Staff</option>
+                        <option value="field">Field Staff</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon">📊</div>
+                    <div>
+                        <div class="sidebar-title">SmartPerform</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-nav" id="sidebarNav">
+                <!-- Navigation will be populated based on role -->
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Header -->
+            <header class="header">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <h1 class="header-title" id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="user-info">
+                    <div class="user-badge" id="userRole">User</div>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area" id="contentArea">
+                <!-- Content will be populated based on role and page -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sample data
+        let currentUser = null;
+        let tasks = [];
+        let notes = [];
+
+        // Employee data with role-specific KPIs
+        const employeeData = {
+            administrative: [
+                {
+                    id: 'ADM001',
+                    name: 'Sarah Johnson',
+                    role: 'Administrative Staff',
+                    avatar: 'SJ',
+                    kpis: {
+                        filesProcessed: 156,
+                        avgTurnaroundTime: 2.3,
+                        timelyResponses: 94,
+                        draftingQuality: 97,
+                        digitalUsage: 89,
+                        meetingEfficiency: 92
+                    },
+                    overallPerformance: 92,
+                    tasks: [
+                        { id: 'T001', title: 'Process Budget Approval Files', status: 'progress', progress: 75, dueDate: '2024-01-20', priority: 'high' },
+                        { id: 'T002', title: 'Prepare Monthly Report', status: 'completed', progress: 100, dueDate: '2024-01-15', priority: 'medium' },
+                        { id: 'T003', title: 'Schedule Department Meeting', status: 'pending', progress: 0, dueDate: '2024-01-25', priority: 'low' }
+                    ]
+                },
+                {
+                    id: 'ADM002',
+                    name: 'Michael Chen',
+                    role: 'Administrative Staff',
+                    avatar: 'MC',
+                    kpis: {
+                        filesProcessed: 142,
+                        avgTurnaroundTime: 2.8,
+                        timelyResponses: 91,
+                        draftingQuality: 95,
+                        digitalUsage: 87,
+                        meetingEfficiency: 88
+                    },
+                    overallPerformance: 89,
+                    tasks: [
+                        { id: 'T004', title: 'Review Contract Documents', status: 'progress', progress: 60, dueDate: '2024-01-22', priority: 'high' },
+                        { id: 'T005', title: 'Update Employee Records', status: 'completed', progress: 100, dueDate: '2024-01-18', priority: 'medium' }
+                    ]
+                }
+            ],
+            field: [
+                {
+                    id: 'FLD001',
+                    name: 'John Smith',
+                    role: 'Field Staff',
+                    avatar: 'JS',
+                    kpis: {
+                        dprsOnTime: 95,
+                        milestoneTimeliness: 88,
+                        surveyAccuracy: 97,
+                        budgetUtilization: 92,
+                        complianceRate: 94,
+                        reportsSubmitted: 28
+                    },
+                    overallPerformance: 94,
+                    tasks: [
+                        { id: 'T006', title: 'Complete Site Survey - Sector 15', status: 'progress', progress: 80, dueDate: '2024-01-21', priority: 'high' },
+                        { id: 'T007', title: 'Submit DPR for Highway Project', status: 'completed', progress: 100, dueDate: '2024-01-16', priority: 'high' },
+                        { id: 'T008', title: 'Conduct Safety Inspection', status: 'pending', progress: 0, dueDate: '2024-01-24', priority: 'medium' }
+                    ]
+                },
+                {
+                    id: 'FLD002',
+                    name: 'Lisa Brown',
+                    role: 'Field Staff',
+                    avatar: 'LB',
+                    kpis: {
+                        dprsOnTime: 92,
+                        milestoneTimeliness: 85,
+                        surveyAccuracy: 95,
+                        budgetUtilization: 89,
+                        complianceRate: 96,
+                        reportsSubmitted: 25
+                    },
+                    overallPerformance: 91,
+                    tasks: [
+                        { id: 'T009', title: 'Monitor Bridge Construction', status: 'progress', progress: 65, dueDate: '2024-01-23', priority: 'high' },
+                        { id: 'T010', title: 'Quality Check - Water Treatment Plant', status: 'completed', progress: 100, dueDate: '2024-01-17', priority: 'medium' }
+                    ]
+                }
+            ]
+        };
+
+        // Notes data
+        const employeeNotes = {
+            'ADM001': [
+                { date: '2024-01-15', type: 'achievement', content: 'Successfully processed 45 files today, exceeding daily target by 25%' },
+                { date: '2024-01-14', type: 'problem', content: 'Experiencing delays in e-Office system, affecting file processing speed' }
+            ],
+            'ADM002': [
+                { date: '2024-01-15', type: 'achievement', content: 'Completed contract review ahead of schedule, identified 3 critical clauses for revision' },
+                { date: '2024-01-13', type: 'problem', content: 'Need additional training on new digital platform features' }
+            ],
+            'FLD001': [
+                { date: '2024-01-15', type: 'achievement', content: 'Completed site survey with 99% accuracy, found potential cost-saving opportunities' },
+                { date: '2024-01-14', type: 'problem', content: 'Weather conditions affecting outdoor survey work, may need to reschedule some activities' }
+            ],
+            'FLD002': [
+                { date: '2024-01-15', type: 'achievement', content: 'Identified and resolved safety compliance issue before it became critical' },
+                { date: '2024-01-13', type: 'problem', content: 'Equipment malfunction causing delays in quality inspections' }
+            ]
+        };
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const employeeId = document.getElementById('employeeId').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            
+            if (employeeId && password && role) {
+                currentUser = { employeeId, role, name: getEmployeeName(employeeId, role) };
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                
+                setupDashboard(role);
+                
+                if (window.innerWidth > 768) {
+                    document.getElementById('sidebar').classList.add('open');
+                    document.getElementById('mainContent').classList.add('sidebar-open');
+                }
+                
+                showNotification(`Welcome ${currentUser.name}! Login successful.`);
+                showNotification(`Welcome back, ${currentUser.name} — you have successfully signed in.`);
+            }
+        });
+
+function getEmployeeName(employeeId, role) {
+    if (role === 'supervisor') return 'Supervisor Admin';
+    
+    const allEmployees = [...employeeData.administrative, ...employeeData.field];
+    const employee = allEmployees.find(emp => emp.id === employeeId);
+    // if not found, fall back to the entered employeeId so the notification still shows something meaningful
+    return employee ? employee.name : employeeId;
+}
+
+        function setupDashboard(role) {
+            document.getElementById('userRole').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+            setupNavigation(role);
+            showDashboard(role);
+        }
+
+        function setupNavigation(role) {
+            const nav = document.getElementById('sidebarNav');
+            
+            if (role === 'supervisor') {
+                nav.innerHTML = `
+                    <div class="nav-section">
+                        <div class="nav-section-title">Main</div>
+                        <div class="nav-item active" data-page="dashboard">
+                            <span>🏠</span>
+                            <span>Dashboard</span>
+                        </div>
+                        <div class="nav-item" data-page="task-management">
+                            <span>📋</span>
+                            <span>Task Management</span>
+                        </div>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-section-title">Staff Management</div>
+                        <div class="nav-item" data-page="administrative-staff">
+                            <span>👥</span>
+                            <span>Administrative Staff</span>
+                        </div>
+                        <div class="nav-item" data-page="field-staff">
+                            <span>🔧</span>
+                            <span>Field Staff</span>
+                        </div>
+                        <div class="nav-item" data-page="staff-notes">
+                            <span>📝</span>
+                            <span>Staff Notes & Reports</span>
+                        </div>
+                    </div>
+                    <div class="nav-section">
+                        <div class="nav-section-title">Analytics</div>
+                        <div class="nav-item" data-page="performance-analytics">
+                            <span>📊</span>
+                            <span>Performance Analytics</span>
+                        </div>
+                        <div class="nav-item" data-page="kpi-dashboard">
+                            <span>📈</span>
+                            <span>KPI Dashboard</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                nav.innerHTML = `
+                    <div class="nav-section">
+                        <div class="nav-section-title">Main</div>
+                        <div class="nav-item active" data-page="dashboard">
+                            <span>🏠</span>
+                            <span>Dashboard</span>
+                        </div>
+                        <div class="nav-item" data-page="my-tasks">
+                            <span>📋</span>
+                            <span>My Tasks</span>
+                        </div>
+                        <div class="nav-item" data-page="my-performance">
+                            <span>📊</span>
+                            <span>My Performance</span>
+                        </div>
+                        <div class="nav-item" data-page="notepad">
+                            <span>📝</span>
+                            <span>Notes & Reports</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Add navigation event listeners
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const pageName = this.querySelector('span:last-child').textContent;
+                    document.getElementById('pageTitle').textContent = pageName;
+                    
+                    showPage(this.dataset.page, role);
+                    
+                    if (window.innerWidth <= 768) {
+                        document.getElementById('sidebar').classList.remove('open');
+                        document.getElementById('sidebarOverlay').classList.remove('active');
+                    }
+                });
+            });
+        }
+
+        function showDashboard(role) {
+            if (role === 'supervisor') {
+                showSupervisorDashboard();
+            } else {
+                showEmployeeDashboard(role);
+            }
+        }
+
+        function showSupervisorDashboard() {
+            const totalAdminStaff = employeeData.administrative.length;
+            const totalFieldStaff = employeeData.field.length;
+            const totalStaff = totalAdminStaff + totalFieldStaff;
+            const avgPerformance = Math.round(
+                [...employeeData.administrative, ...employeeData.field]
+                .reduce((sum, emp) => sum + emp.overallPerformance, 0) / totalStaff
+            );
+
+            document.getElementById('contentArea').innerHTML = `
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Total Staff</div>
+                        <div class="kpi-value">${totalStaff}</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Administrative Staff</div>
+                        <div class="kpi-value">${totalAdminStaff}</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Field Staff</div>
+                        <div class="kpi-value">${totalFieldStaff}</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Avg Performance</div>
+                        <div class="kpi-value">${avgPerformance}%</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem;">Administrative Staff Overview</h3>
+                        ${employeeData.administrative.map(emp => `
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(30, 41, 59, 0.5); border-radius: 8px; margin-bottom: 0.5rem;">
+                                <div>
+                                    <div style="font-weight: 600; color: #f8fafc;">${emp.name}</div>
+                                    <div style="color: #94a3b8; font-size: 0.875rem;">${emp.id}</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="color: #10b981; font-weight: 600;">${emp.overallPerformance}%</div>
+                                    <div class="progress-bar" style="width: 80px; height: 4px; margin-top: 0.25rem;">
+                                        <div class="progress-fill" style="width: ${emp.overallPerformance}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem;">Field Staff Overview</h3>
+                        ${employeeData.field.map(emp => `
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(30, 41, 59, 0.5); border-radius: 8px; margin-bottom: 0.5rem;">
+                                <div>
+                                    <div style="font-weight: 600; color: #f8fafc;">${emp.name}</div>
+                                    <div style="color: #94a3b8; font-size: 0.875rem;">${emp.id}</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="color: #10b981; font-weight: 600;">${emp.overallPerformance}%</div>
+                                    <div class="progress-bar" style="width: 80px; height: 4px; margin-top: 0.25rem;">
+                                        <div class="progress-fill" style="width: ${emp.overallPerformance}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Recent Staff Notes</h3>
+                    <div style="max-height: 300px; overflow-y: auto;">
+                        ${Object.entries(employeeNotes).slice(0, 6).map(([empId, notes]) => {
+                            const employee = [...employeeData.administrative, ...employeeData.field].find(emp => emp.id === empId);
+                            const latestNote = notes[0];
+                            return `
+                                <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1);">
+                                    <div style="width: 8px; height: 8px; background: ${latestNote.type === 'achievement' ? '#10b981' : '#f59e0b'}; border-radius: 50%; flex-shrink: 0;"></div>
+                                    <div style="flex: 1;">
+                                        <div style="color: #f8fafc; font-weight: 500;">${employee?.name || empId}</div>
+                                        <div style="color: #94a3b8; font-size: 0.875rem; margin-top: 0.25rem;">${latestNote.content.substring(0, 80)}...</div>
+                                        <div style="color: #64748b; font-size: 0.75rem; margin-top: 0.25rem;">${latestNote.date} • ${latestNote.type}</div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function showEmployeeDashboard(role) {
+            const employee = getCurrentEmployee(role);
+            if (!employee) return;
+
+            const completedTasks = employee.tasks.filter(task => task.status === 'completed').length;
+            const totalTasks = employee.tasks.length;
+            const pendingTasks = employee.tasks.filter(task => task.status === 'pending').length;
+
+            document.getElementById('contentArea').innerHTML = `
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Overall Performance</div>
+                        <div class="kpi-value">${employee.overallPerformance}%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Total Tasks</div>
+                        <div class="kpi-value">${totalTasks}</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Completed</div>
+                        <div class="kpi-value">${completedTasks}</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Pending</div>
+                        <div class="kpi-value">${pendingTasks}</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">My Recent Tasks</h3>
+                    ${employee.tasks.slice(0, 3).map(task => `
+                        <div class="task-item">
+                            <div class="task-header">
+                                <div class="task-title">${task.title}</div>
+                                <div class="status-badge status-${task.status}">${task.status.toUpperCase()}</div>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="color: #94a3b8; font-size: 0.875rem;">Progress</span>
+                                    <span style="color: #f8fafc; font-weight: 600;">${task.progress}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${task.progress}%"></div>
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.875rem;">
+                                <span style="color: #94a3b8;">Due: ${task.dueDate}</span>
+                                <span style="color: ${getPriorityColor(task.priority)}; font-weight: 600;">${task.priority.toUpperCase()}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">My Performance Metrics</h3>
+                    ${generateKPIDisplay(employee.kpis, role)}
+                </div>
+            `;
+        }
+
+        function showPage(page, role) {
+            switch(page) {
+                case 'dashboard':
+                    showDashboard(role);
+                    break;
+                case 'my-tasks':
+                    showMyTasks();
+                    break;
+                case 'my-performance':
+                    showMyPerformance();
+                    break;
+                case 'notepad':
+                    showNotepad();
+                    break;
+                case 'task-management':
+                    showTaskManagement();
+                    break;
+                case 'administrative-staff':
+                    showStaffSection('administrative');
+                    break;
+                case 'field-staff':
+                    showStaffSection('field');
+                    break;
+                case 'staff-notes':
+                    showStaffNotes();
+                    break;
+                case 'performance-analytics':
+                    showPerformanceAnalytics();
+                    break;
+                case 'kpi-dashboard':
+                    showKPIDashboard();
+                    break;
+            }
+        }
+
+        function showMyTasks() {
+            const employee = getCurrentEmployee(currentUser.role);
+            if (!employee) return;
+
+            document.getElementById('contentArea').innerHTML = `
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">My Tasks</h3>
+                    ${employee.tasks.map(task => `
+                        <div class="task-item">
+                            <div class="task-header">
+                                <div class="task-title">${task.title}</div>
+                                <div class="status-badge status-${task.status}">${task.status.toUpperCase()}</div>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="color: #94a3b8; font-size: 0.875rem;">Progress</span>
+                                    <span style="color: #f8fafc; font-weight: 600;">${task.progress}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${task.progress}%"></div>
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div style="font-size: 0.875rem;">
+                                    <span style="color: #94a3b8;">Due: ${task.dueDate}</span>
+                                    <span style="color: ${getPriorityColor(task.priority)}; font-weight: 600; margin-left: 1rem;">${task.priority.toUpperCase()}</span>
+                                </div>
+                                ${task.status !== 'completed' ? `
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-primary" onclick="updateTaskProgress('${task.id}')">Update Progress</button>
+                                        ${task.progress >= 100 ? `<button class="btn btn-success" onclick="completeTask('${task.id}')">Mark Complete</button>` : ''}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function showMyPerformance() {
+            const employee = getCurrentEmployee(currentUser.role);
+            if (!employee) return;
+
+            document.getElementById('contentArea').innerHTML = `
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Overall Performance</div>
+                        <div class="kpi-value">${employee.overallPerformance}%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Tasks Completed</div>
+                        <div class="kpi-value">${employee.tasks.filter(t => t.status === 'completed').length}</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Tasks In Progress</div>
+                        <div class="kpi-value">${employee.tasks.filter(t => t.status === 'progress').length}</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Completion Rate</div>
+                        <div class="kpi-value">${Math.round((employee.tasks.filter(t => t.status === 'completed').length / employee.tasks.length) * 100)}%</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Performance Metrics</h3>
+                    ${generateKPIDisplay(employee.kpis, currentUser.role)}
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Task Performance Breakdown</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        ${employee.tasks.map(task => `
+                            <div style="background: rgba(30, 41, 59, 0.5); border-radius: 8px; padding: 1rem;">
+                                <div style="font-weight: 600; color: #f8fafc; margin-bottom: 0.5rem;">${task.title.substring(0, 30)}...</div>
+                                <div style="margin-bottom: 0.5rem;">
+                                    <div class="progress-bar" style="height: 6px;">
+                                        <div class="progress-fill" style="width: ${task.progress}%"></div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.875rem;">
+                                    <span style="color: #94a3b8;">${task.progress}%</span>
+                                    <span class="status-badge status-${task.status}" style="padding: 0.125rem 0.5rem; font-size: 0.75rem;">${task.status}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function showNotepad() {
+            const employee = getCurrentEmployee(currentUser.role);
+            const userNotes = employeeNotes[employee?.id] || [];
+
+            document.getElementById('contentArea').innerHTML = `
+                <div class="notepad">
+                    <h3 style="margin-bottom: 1rem;">Daily Notes & Reports</h3>
+                    <p style="color: #94a3b8; margin-bottom: 1rem;">Share your achievements, challenges, or any important updates with your supervisor.</p>
+                    
+                    <form id="noteForm">
+                        <div class="form-group">
+                            <label class="form-label">Note Type</label>
+                            <select class="form-select" id="noteType" required>
+                                <option value="">Select Type</option>
+                                <option value="achievement">Achievement</option>
+                                <option value="problem">Problem/Challenge</option>
+                                <option value="update">General Update</option>
+                                <option value="suggestion">Suggestion</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Your Note</label>
+                            <textarea class="notepad-textarea" id="noteContent" placeholder="Write your note here..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Submit Note</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">My Previous Notes</h3>
+                    ${userNotes.length > 0 ? userNotes.map(note => `
+                        <div style="border-left: 4px solid ${note.type === 'achievement' ? '#10b981' : note.type === 'problem' ? '#ef4444' : '#3b82f6'}; padding-left: 1rem; margin-bottom: 1rem; background: rgba(30, 41, 59, 0.3); padding: 1rem; border-radius: 0 8px 8px 0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span style="background: ${note.type === 'achievement' ? 'rgba(16, 185, 129, 0.2)' : note.type === 'problem' ? 'rgba(239, 68, 68, 0.2)' : 'rgba(59, 130, 246, 0.2)'}; color: ${note.type === 'achievement' ? '#10b981' : note.type === 'problem' ? '#ef4444' : '#3b82f6'}; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.875rem; text-transform: capitalize;">${note.type}</span>
+                                <span style="color: #64748b; font-size: 0.875rem;">${note.date}</span>
+                            </div>
+                            <p style="color: #f8fafc; margin: 0;">${note.content}</p>
+                        </div>
+                    `).join('') : '<p style="color: #64748b; text-align: center; padding: 2rem;">No notes yet. Add your first note above.</p>'}
+                </div>
+            `;
+
+            // Add note form handler
+            document.getElementById('noteForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const noteType = document.getElementById('noteType').value;
+                const noteContent = document.getElementById('noteContent').value;
+                
+                if (employee && noteType && noteContent) {
+                    if (!employeeNotes[employee.id]) {
+                        employeeNotes[employee.id] = [];
+                    }
+                    
+                    employeeNotes[employee.id].unshift({
+                        date: new Date().toISOString().split('T')[0],
+                        type: noteType,
+                        content: noteContent
+                    });
+                    
+                    this.reset();
+                    showNotepad();
+                    showNotification('Note submitted successfully!');
+                }
+            });
+        }
+
+        function showTaskManagement() {
+            document.getElementById('contentArea').innerHTML = `
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Assign New Task</h3>
+                    <form id="taskForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Employee</label>
+                                <select class="form-select" id="taskEmployee" required>
+                                    <option value="">Select Employee</option>
+                                    ${[...employeeData.administrative, ...employeeData.field].map(emp => 
+                                        `<option value="${emp.id}">${emp.name} - ${emp.role}</option>`
+                                    ).join('')}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Priority</label>
+                                <select class="form-select" id="taskPriority" required>
+                                    <option value="">Select Priority</option>
+                                    <option value="high">High</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="low">Low</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Task Title</label>
+                            <input type="text" class="form-input" id="taskTitle" placeholder="Enter task title" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Due Date</label>
+                            <input type="date" class="form-input" id="taskDueDate" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Assign Task</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">All Assigned Tasks</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Task</th>
+                                    <th>Status</th>
+                                    <th>Progress</th>
+                                    <th>Due Date</th>
+                                    <th>Priority</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${[...employeeData.administrative, ...employeeData.field].flatMap(emp => 
+                                    emp.tasks.map(task => `
+                                        <tr>
+                                            <td>${emp.name}</td>
+                                            <td>${task.title}</td>
+                                            <td><span class="status-badge status-${task.status}">${task.status}</span></td>
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                                    <div class="progress-bar" style="width: 60px; height: 6px;">
+                                                        <div class="progress-fill" style="width: ${task.progress}%"></div>
+                                                    </div>
+                                                    <span>${task.progress}%</span>
+                                                </div>
+                                            </td>
+                                            <td>${task.dueDate}</td>
+                                            <td><span style="color: ${getPriorityColor(task.priority)}; font-weight: 600;">${task.priority.toUpperCase()}</span></td>
+                                        </tr>
+                                    `)
+                                ).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            // Add task form handler
+            document.getElementById('taskForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const employeeId = document.getElementById('taskEmployee').value;
+                const title = document.getElementById('taskTitle').value;
+                const priority = document.getElementById('taskPriority').value;
+                const dueDate = document.getElementById('taskDueDate').value;
+                
+                // Find employee and add task
+                const allEmployees = [...employeeData.administrative, ...employeeData.field];
+                const employee = allEmployees.find(emp => emp.id === employeeId);
+                
+                if (employee) {
+                    const newTask = {
+                        id: 'T' + Date.now(),
+                        title: title,
+                        status: 'pending',
+                        progress: 0,
+                        dueDate: dueDate,
+                        priority: priority
+                    };
+                    
+                    employee.tasks.push(newTask);
+                    this.reset();
+                    showTaskManagement();
+                    showNotification('Task assigned successfully!');
+                }
+            });
+        }
+
+        function showStaffSection(staffType) {
+            const staff = employeeData[staffType];
+            const sectionTitle = staffType === 'administrative' ? 'Administrative Staff' : 'Field Staff';
+
+            document.getElementById('contentArea').innerHTML = `
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Total ${sectionTitle}</div>
+                        <div class="kpi-value">${staff.length}</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Average Performance</div>
+                        <div class="kpi-value">${Math.round(staff.reduce((sum, emp) => sum + emp.overallPerformance, 0) / staff.length)}%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Total Tasks</div>
+                        <div class="kpi-value">${staff.reduce((sum, emp) => sum + emp.tasks.length, 0)}</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Completed Tasks</div>
+                        <div class="kpi-value">${staff.reduce((sum, emp) => sum + emp.tasks.filter(t => t.status === 'completed').length, 0)}</div>
+                    </div>
+                </div>
+
+                <div class="employee-grid">
+                    ${staff.map(emp => `
+                        <div class="employee-card">
+                            <div class="employee-header">
+                                <div class="employee-avatar">${emp.avatar}</div>
+                                <div>
+                                    <div style="font-size: 1.125rem; font-weight: 600; color: #f8fafc;">${emp.name}</div>
+                                    <div style="color: #94a3b8; font-size: 0.875rem;">${emp.id} • ${emp.role}</div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="color: #94a3b8; font-size: 0.875rem;">Overall Performance</span>
+                                    <span style="color: #f8fafc; font-weight: 600;">${emp.overallPerformance}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${emp.overallPerformance}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <h4 style="color: #f8fafc; margin-bottom: 0.5rem;">Key Performance Indicators</h4>
+                                ${generateKPIDisplay(emp.kpis, staffType)}
+                            </div>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <h4 style="color: #f8fafc; margin-bottom: 0.5rem;">Current Tasks</h4>
+                                ${emp.tasks.slice(0, 2).map(task => `
+                                    <div style="background: rgba(30, 41, 59, 0.5); border-radius: 6px; padding: 0.75rem; margin-bottom: 0.5rem;">
+                                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                                            <span style="color: #f8fafc; font-size: 0.875rem; font-weight: 500;">${task.title.substring(0, 25)}...</span>
+                                            <span class="status-badge status-${task.status}" style="padding: 0.125rem 0.5rem; font-size: 0.75rem;">${task.status}</span>
+                                        </div>
+                                        <div class="progress-bar" style="height: 4px;">
+                                            <div class="progress-fill" style="width: ${task.progress}%"></div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            
+                            <div style="font-size: 0.75rem; color: #64748b;">
+                                Tasks: ${emp.tasks.filter(t => t.status === 'completed').length}/${emp.tasks.length} completed
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function showStaffNotes() {
+            document.getElementById('contentArea').innerHTML = `
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Staff Notes & Reports</h3>
+                    <div style="max-height: 600px; overflow-y: auto;">
+                        ${Object.entries(employeeNotes).map(([empId, notes]) => {
+                            const employee = [...employeeData.administrative, ...employeeData.field].find(emp => emp.id === empId);
+                            return notes.map(note => `
+                                <div style="border-left: 4px solid ${note.type === 'achievement' ? '#10b981' : note.type === 'problem' ? '#ef4444' : '#3b82f6'}; padding-left: 1rem; margin-bottom: 1.5rem; background: rgba(30, 41, 59, 0.3); padding: 1rem; border-radius: 0 8px 8px 0;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                        <div>
+                                            <span style="color: #f8fafc; font-weight: 600;">${employee?.name || empId}</span>
+                                            <span style="color: #94a3b8; margin-left: 0.5rem;">(${employee?.role || 'Staff'})</span>
+                                        </div>
+                                        <div style="display: flex; align-items: center; gap: 1rem;">
+                                            <span style="background: ${note.type === 'achievement' ? 'rgba(16, 185, 129, 0.2)' : note.type === 'problem' ? 'rgba(239, 68, 68, 0.2)' : 'rgba(59, 130, 246, 0.2)'}; color: ${note.type === 'achievement' ? '#10b981' : note.type === 'problem' ? '#ef4444' : '#3b82f6'}; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.875rem; text-transform: capitalize;">${note.type}</span>
+                                            <span style="color: #64748b; font-size: 0.875rem;">${note.date}</span>
+                                        </div>
+                                    </div>
+                                    <p style="color: #f8fafc; margin: 0;">${note.content}</p>
+                                </div>
+                            `).join('');
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function showPerformanceAnalytics() {
+            const allStaff = [...employeeData.administrative, ...employeeData.field];
+            
+            document.getElementById('contentArea').innerHTML = `
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Top Performer</div>
+                        <div class="kpi-value">${allStaff.reduce((top, emp) => emp.overallPerformance > top.overallPerformance ? emp : top).overallPerformance}%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Average Performance</div>
+                        <div class="kpi-value">${Math.round(allStaff.reduce((sum, emp) => sum + emp.overallPerformance, 0) / allStaff.length)}%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Tasks Completion Rate</div>
+                        <div class="kpi-value">${Math.round((allStaff.reduce((sum, emp) => sum + emp.tasks.filter(t => t.status === 'completed').length, 0) / allStaff.reduce((sum, emp) => sum + emp.tasks.length, 0)) * 100)}%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">High Priority Tasks</div>
+                        <div class="kpi-value">${allStaff.reduce((sum, emp) => sum + emp.tasks.filter(t => t.priority === 'high').length, 0)}</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem;">Performance Ranking</h3>
+                        ${allStaff.sort((a, b) => b.overallPerformance - a.overallPerformance).map((emp, index) => `
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(30, 41, 59, 0.5); border-radius: 8px; margin-bottom: 0.5rem;">
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="width: 30px; height: 30px; background: ${index < 3 ? 'linear-gradient(135deg, #f59e0b, #d97706)' : 'rgba(148, 163, 184, 0.3)'}; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; color: white; font-size: 0.875rem;">
+                                        ${index + 1}
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 600; color: #f8fafc;">${emp.name}</div>
+                                        <div style="color: #94a3b8; font-size: 0.875rem;">${emp.role}</div>
+                                    </div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="color: #10b981; font-weight: 600;">${emp.overallPerformance}%</div>
+                                    <div class="progress-bar" style="width: 80px; height: 4px; margin-top: 0.25rem;">
+                                        <div class="progress-fill" style="width: ${emp.overallPerformance}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem;">Department Comparison</h3>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="color: #f8fafc; font-weight: 500;">Administrative Staff</span>
+                                    <span style="color: #f8fafc; font-weight: 600;">${Math.round(employeeData.administrative.reduce((sum, emp) => sum + emp.overallPerformance, 0) / employeeData.administrative.length)}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${Math.round(employeeData.administrative.reduce((sum, emp) => sum + emp.overallPerformance, 0) / employeeData.administrative.length)}%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="color: #f8fafc; font-weight: 500;">Field Staff</span>
+                                    <span style="color: #f8fafc; font-weight: 600;">${Math.round(employeeData.field.reduce((sum, emp) => sum + emp.overallPerformance, 0) / employeeData.field.length)}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${Math.round(employeeData.field.reduce((sum, emp) => sum + emp.overallPerformance, 0) / employeeData.field.length)}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showKPIDashboard() {
+            document.getElementById('contentArea').innerHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem;">Administrative Staff KPIs</h3>
+                        ${generateDepartmentKPIs('administrative')}
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem;">Field Staff KPIs</h3>
+                        ${generateDepartmentKPIs('field')}
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Individual KPI Performance</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Department</th>
+                                    <th>Overall Performance</th>
+                                    <th>Key Metrics</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${[...employeeData.administrative, ...employeeData.field].map(emp => `
+                                    <tr>
+                                        <td>${emp.name}</td>
+                                        <td>${emp.role}</td>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                                <div class="progress-bar" style="width: 60px; height: 6px;">
+                                                    <div class="progress-fill" style="width: ${emp.overallPerformance}%"></div>
+                                                </div>
+                                                <span>${emp.overallPerformance}%</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            ${emp.role === 'Administrative Staff' ? 
+                                                `Files: ${emp.kpis.filesProcessed}, Quality: ${emp.kpis.draftingQuality}%` :
+                                                `DPRs: ${emp.kpis.dprsOnTime}%, Accuracy: ${emp.kpis.surveyAccuracy}%`
+                                            }
+                                        </td>
+                                        <td>
+                                            <span class="status-badge ${emp.overallPerformance >= 90 ? 'status-completed' : emp.overallPerformance >= 80 ? 'status-progress' : 'status-pending'}">
+                                                ${emp.overallPerformance >= 90 ? 'Excellent' : emp.overallPerformance >= 80 ? 'Good' : 'Needs Improvement'}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateKPIDisplay(kpis, role) {
+            if (role === 'administrative') {
+                return `
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.875rem;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #94a3b8;">Files Processed:</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${kpis.filesProcessed}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #94a3b8;">Turnaround Time:</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${kpis.avgTurnaroundTime} days</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #94a3b8;">Timely Responses:</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${kpis.timelyResponses}%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #94a3b8;">Drafting Quality:</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${kpis.draftingQuality}%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #94a3b8;">Digital Usage:</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${kpis.digitalUsage}%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #94a3b8;">Meeting Efficiency:</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${kpis.meetingEfficiency}%</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                return `
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.875rem;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #94a3b8;">DPRs On Time:</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${kpis.dprsOnTime}%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #94a3b8;">Milestone Timeliness:</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${kpis.milestoneTimeliness}%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #94a3b8;">Survey Accuracy:</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${kpis.surveyAccuracy}%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #94a3b8;">Budget Utilization:</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${kpis.budgetUtilization}%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #94a3b8;">Compliance Rate:</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${kpis.complianceRate}%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #94a3b8;">Reports Submitted:</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${kpis.reportsSubmitted}</span>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function generateDepartmentKPIs(department) {
+            const staff = employeeData[department];
+            const avgKPIs = {};
+            
+            if (department === 'administrative') {
+                avgKPIs.filesProcessed = Math.round(staff.reduce((sum, emp) => sum + emp.kpis.filesProcessed, 0) / staff.length);
+                avgKPIs.avgTurnaroundTime = (staff.reduce((sum, emp) => sum + emp.kpis.avgTurnaroundTime, 0) / staff.length).toFixed(1);
+                avgKPIs.timelyResponses = Math.round(staff.reduce((sum, emp) => sum + emp.kpis.timelyResponses, 0) / staff.length);
+                avgKPIs.draftingQuality = Math.round(staff.reduce((sum, emp) => sum + emp.kpis.draftingQuality, 0) / staff.length);
+                avgKPIs.digitalUsage = Math.round(staff.reduce((sum, emp) => sum + emp.kpis.digitalUsage, 0) / staff.length);
+                avgKPIs.meetingEfficiency = Math.round(staff.reduce((sum, emp) => sum + emp.kpis.meetingEfficiency, 0) / staff.length);
+
+                return `
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #94a3b8;">Avg Files Processed/Month</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${avgKPIs.filesProcessed}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #94a3b8;">Avg Turnaround Time</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${avgKPIs.avgTurnaroundTime} days</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #94a3b8;">Timely Responses</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div class="progress-bar" style="width: 60px; height: 6px;">
+                                    <div class="progress-fill" style="width: ${avgKPIs.timelyResponses}%"></div>
+                                </div>
+                                <span style="color: #f8fafc; font-weight: 600;">${avgKPIs.timelyResponses}%</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #94a3b8;">Drafting Quality</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div class="progress-bar" style="width: 60px; height: 6px;">
+                                    <div class="progress-fill" style="width: ${avgKPIs.draftingQuality}%"></div>
+                                </div>
+                                <span style="color: #f8fafc; font-weight: 600;">${avgKPIs.draftingQuality}%</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #94a3b8;">Digital Platform Usage</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div class="progress-bar" style="width: 60px; height: 6px;">
+                                    <div class="progress-fill" style="width: ${avgKPIs.digitalUsage}%"></div>
+                                </div>
+                                <span style="color: #f8fafc; font-weight: 600;">${avgKPIs.digitalUsage}%</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #94a3b8;">Meeting Efficiency</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div class="progress-bar" style="width: 60px; height: 6px;">
+                                    <div class="progress-fill" style="width: ${avgKPIs.meetingEfficiency}%"></div>
+                                </div>
+                                <span style="color: #f8fafc; font-weight: 600;">${avgKPIs.meetingEfficiency}%</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                avgKPIs.dprsOnTime = Math.round(staff.reduce((sum, emp) => sum + emp.kpis.dprsOnTime, 0) / staff.length);
+                avgKPIs.milestoneTimeliness = Math.round(staff.reduce((sum, emp) => sum + emp.kpis.milestoneTimeliness, 0) / staff.length);
+                avgKPIs.surveyAccuracy = Math.round(staff.reduce((sum, emp) => sum + emp.kpis.surveyAccuracy, 0) / staff.length);
+                avgKPIs.budgetUtilization = Math.round(staff.reduce((sum, emp) => sum + emp.kpis.budgetUtilization, 0) / staff.length);
+                avgKPIs.complianceRate = Math.round(staff.reduce((sum, emp) => sum + emp.kpis.complianceRate, 0) / staff.length);
+                avgKPIs.reportsSubmitted = Math.round(staff.reduce((sum, emp) => sum + emp.kpis.reportsSubmitted, 0) / staff.length);
+
+                return `
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #94a3b8;">DPRs Submitted On Time</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div class="progress-bar" style="width: 60px; height: 6px;">
+                                    <div class="progress-fill" style="width: ${avgKPIs.dprsOnTime}%"></div>
+                                </div>
+                                <span style="color: #f8fafc; font-weight: 600;">${avgKPIs.dprsOnTime}%</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #94a3b8;">Milestone Timeliness</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div class="progress-bar" style="width: 60px; height: 6px;">
+                                    <div class="progress-fill" style="width: ${avgKPIs.milestoneTimeliness}%"></div>
+                                </div>
+                                <span style="color: #f8fafc; font-weight: 600;">${avgKPIs.milestoneTimeliness}%</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #94a3b8;">Survey & Inspection Accuracy</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div class="progress-bar" style="width: 60px; height: 6px;">
+                                    <div class="progress-fill" style="width: ${avgKPIs.surveyAccuracy}%"></div>
+                                </div>
+                                <span style="color: #f8fafc; font-weight: 600;">${avgKPIs.surveyAccuracy}%</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #94a3b8;">Budget Utilization Rate</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div class="progress-bar" style="width: 60px; height: 6px;">
+                                    <div class="progress-fill" style="width: ${avgKPIs.budgetUtilization}%"></div>
+                                </div>
+                                <span style="color: #f8fafc; font-weight: 600;">${avgKPIs.budgetUtilization}%</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #94a3b8;">Compliance Rate</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div class="progress-bar" style="width: 60px; height: 6px;">
+                                    <div class="progress-fill" style="width: ${avgKPIs.complianceRate}%"></div>
+                                </div>
+                                <span style="color: #f8fafc; font-weight: 600;">${avgKPIs.complianceRate}%</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #94a3b8;">Avg Reports/Month</span>
+                            <span style="color: #f8fafc; font-weight: 600;">${avgKPIs.reportsSubmitted}</span>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function getCurrentEmployee(role) {
+            if (role === 'supervisor') return null;
+            
+            const allEmployees = [...employeeData.administrative, ...employeeData.field];
+            return allEmployees.find(emp => emp.id === currentUser.employeeId) || allEmployees[0];
+        }
+
+        function updateTaskProgress(taskId) {
+            const employee = getCurrentEmployee(currentUser.role);
+            if (employee) {
+                const task = employee.tasks.find(t => t.id === taskId);
+                if (task && task.status !== 'completed') {
+                    task.progress = Math.min(task.progress + 25, 100);
+                    if (task.progress >= 100) {
+                        task.status = 'completed';
+                    } else if (task.progress > 0) {
+                        task.status = 'progress';
+                    }
+                    showMyTasks();
+                    showNotification('Task progress updated!');
+                }
+            }
+        }
+
+        function completeTask(taskId) {
+            const employee = getCurrentEmployee(currentUser.role);
+            if (employee) {
+                const task = employee.tasks.find(t => t.id === taskId);
+                if (task) {
+                    task.progress = 100;
+                    task.status = 'completed';
+                    showMyTasks();
+                    showNotification('Task marked as completed!');
+                }
+            }
+        }
+
+        function getPriorityColor(priority) {
+            switch(priority) {
+                case 'high': return '#ef4444';
+                case 'medium': return '#f59e0b';
+                case 'low': return '#10b981';
+                default: return '#94a3b8';
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginForm').reset();
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+                z-index: 1000;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Sidebar toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+            
+            if (window.innerWidth > 768) {
+                mainContent.classList.toggle('sidebar-open');
+            }
+        });
+
+        // Close sidebar when clicking overlay
+        document.getElementById('sidebarOverlay').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.remove('open');
+            this.classList.remove('active');
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                document.getElementById('sidebarOverlay').classList.remove('active');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98c4678824f53d1e',t:'MTc2MDA4MTM0My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
